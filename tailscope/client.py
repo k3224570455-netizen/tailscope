@@ -135,6 +135,17 @@ class CoinGeckoClient:
         """GET /coins/top_gainers_losers -- long-tail movers."""
         return self.get("/coins/top_gainers_losers", {"duration": duration})
 
+    def markets(self, per_page=250):
+        """GET /coins/markets -- fallback source for the movers section."""
+        return self.get("/coins/markets", {
+            "vs_currency": "usd",
+            "order": "market_cap_desc",
+            "per_page": per_page,
+            "page": 1,
+            "price_change_percentage": "24h",
+            "sparkline": "false",
+        })
+
     def trending_pools(self, network="solana"):
         """GET /onchain/networks/{network}/trending_pools."""
         return self.get("/onchain/networks/%s/trending_pools" % network,

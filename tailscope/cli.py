@@ -56,6 +56,21 @@ def build_bundle(client, synthetic=False):
         gaps.append("No tracked narratives matched the categories response")
     rows, tracked_total = analysis.compute_shares(rows)
     gainers, losers = analysis.parse_movers(sections.get("movers"))
+    movers_source = "GET /coins/top_gainers_losers"
+    if not gainers and not losers and hasattr(client, "markets"):
+        # The dedicated movers endpoint is not available on every API
+        # plan (the hackathon Analyst key gets HTTP 400); derive the
+        # section from /coins/markets instead of shipping it empty.
+        try:
+            gainers, losers = analysis.movers_from_markets(client.markets())
+            if gainers or losers:
+                movers_source = ("GET /coins/markets (derived; "
+                                 "/coins/top_gainers_losers unavailable "
+                                 "on this API plan)")
+                gaps = [g for g in gaps
+                        if not g.startswith("GET /coins/top_gainers_losers")]
+        except ApiError:
+            pass
     bundle = {
         "generated_at": _utc_now(),
         "mode": client.mode,
@@ -68,6 +83,7 @@ def build_bundle(client, synthetic=False):
         "previous_at": None,
         "gainers": gainers,
         "losers": losers,
+        "movers_source": movers_source,
         "trending_pools": analysis.parse_pools(sections.get("trending")),
         "new_pools": analysis.parse_pools(sections.get("new")),
         "gaps": gaps,

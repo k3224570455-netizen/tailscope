@@ -168,7 +168,8 @@ def render_markdown(bundle):
                      % (m["name"], m["symbol"], fmt_pct(m["change_24h_pct"]),
                         fmt_usd(m["price_usd"]), fmt_usd(m["volume_24h_usd"])))
     lines.append("")
-    lines.append("> Source: `GET /coins/top_gainers_losers` (CoinGecko API).")
+    lines.append("> Source: `%s` (CoinGecko API)."
+                 % bundle.get("movers_source", "GET /coins/top_gainers_losers"))
     lines.append("")
 
     # pools
@@ -213,8 +214,10 @@ def render_markdown(bundle):
                  "snapshot history (`data/snapshots.json`), appended on "
                  "every run; the first run has no history and says so.")
     lines.append("- Market context: `GET /global`. Movers: "
-                 "`GET /coins/top_gainers_losers`. Pools: CoinGecko "
-                 "onchain endpoints for network `solana`.")
+                 "`%s`. Pools: CoinGecko "
+                 "onchain endpoints for network `solana`."
+                 % bundle.get("movers_source",
+                              "GET /coins/top_gainers_losers"))
     lines.append("- This review states data facts only; it is not "
                  "investment advice.")
     lines.append("")
@@ -327,8 +330,10 @@ def render_html(bundle):
 
     mover_table("Long-tail top gainers (24h)", bundle["gainers"])
     mover_table("Long-tail top losers (24h)", bundle["losers"])
-    out.append("<p class=\"meta\">Source: GET /coins/top_gainers_losers "
-               "(CoinGecko API).</p>")
+    out.append("<p class=\"meta\">Source: %s "
+               "(CoinGecko API).</p>"
+               % bundle.get("movers_source",
+                            "GET /coins/top_gainers_losers"))
 
     def pool_table(title, pools, show_created):
         out.append("<h2>%s</h2><table><tr><th>Pool</th><th>Reserve</th>"

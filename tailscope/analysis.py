@@ -161,6 +161,33 @@ def parse_movers(payload, limit=10):
     return gainers, losers
 
 
+def movers_from_markets(payload, limit=10):
+    """Derive (gainers, losers) from a /coins/markets response.
+
+    Fallback for when /coins/top_gainers_losers is unavailable on the
+    caller's API plan: rank the top coins by market cap by their 24h
+    price change. Rows keep the same shape as parse_movers output.
+    """
+    rows = []
+    for item in payload or []:
+        change = item.get("price_change_percentage_24h")
+        if change is None:
+            continue
+        rows.append({
+            "id": item.get("id"),
+            "symbol": (item.get("symbol") or "").upper(),
+            "name": item.get("name"),
+            "price_usd": item.get("current_price"),
+            "change_24h_pct": change,
+            "volume_24h_usd": item.get("total_volume"),
+            "market_cap_rank": item.get("market_cap_rank"),
+        })
+    gainers = sorted(rows, key=lambda r: r["change_24h_pct"],
+                     reverse=True)[:limit]
+    losers = sorted(rows, key=lambda r: r["change_24h_pct"])[:limit]
+    return gainers, losers
+
+
 def parse_pools(payload, limit=8):
     """Parse a GeckoTerminal JSON:API pools payload into flat rows."""
     rows = []
