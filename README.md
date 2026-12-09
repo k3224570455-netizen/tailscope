@@ -104,8 +104,14 @@ previous snapshot's share in `data/snapshots.json`.
 
 ## Screenshots
 
-_To be filled in with the live-run dashboard and review once the first
-Pro-API run is published under `examples/live/`._
+From the live Pro-API run published under `examples/live/`
+(GitHub Actions, 2026-12-09 10:54 UTC):
+
+![TailScope overview](docs/overview.png)
+
+![Narrative rotation](docs/rotation.png)
+
+![Long-tail movers and Solana pools](docs/movers.png)
 
 ## Repository layout
 
