@@ -1,0 +1,25 @@
+[
+  {
+    "generated_at": "2026-12-09 10:49 UTC",
+    "shares": {
+      "real-world-assets-rwa": 44.66976889037187,
+      "coinlist-launchpad": 28.49101894194751,
+      "meme-token": 11.453298274665471,
+      "artificial-intelligence": 9.794700762671093,
+      "depin": 4.119404803352166,
+      "payment-solutions": 0.8967808547877151,
+      "liquid-staking": 0.5750274722041709,
+      "solana-ecosystem": null
+    },
+    "market_caps": {
+      "real-world-assets-rwa": 69013742185.2789,
+      "coinlist-launchpad": 44017954081.67589,
+      "meme-token": 17695076422.686237,
+      "artificial-intelligence": 15132582281.226799,
+      "depin": 6364383521.953324,
+      "payment-solutions": 1385505326.0047922,
+      "liquid-staking": 888403918.3982649,
+      "solana-ecosystem": null
+    }
+  }
+]
