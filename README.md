@@ -78,7 +78,7 @@ authenticated with the `x-cg-pro-api-key` header. Without a key:
 |---|---|
 | `GET /coins/categories` | Market cap, 24h volume and 24h market-cap change for every category; the tracked narratives are matched from this response |
 | `GET /global` | Market context: total market cap, BTC/ETH/SOL dominance, 24h market-cap change |
-| `GET /coins/top_gainers_losers` | Long-tail movers section (top gainers and losers, 24h) |
+| `GET /coins/top_gainers_losers` | Long-tail movers section (top gainers and losers, 24h). If this endpoint is unavailable on the caller's API plan, the section is derived from `GET /coins/markets` (top 250 by market cap ranked by 24h change) and the review states which source was used |
 | `GET /onchain/networks/solana/trending_pools` | Trending Solana pools (GeckoTerminal data via CoinGecko onchain) |
 | `GET /onchain/networks/solana/new_pools` | Newest Solana pools, with reserve, 24h volume and creation time |
 
