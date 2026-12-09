@@ -122,6 +122,29 @@ def main():
     check("dashboard.html has no external assets (no src=/link href)",
           "src=" not in page and "<link" not in page)
 
+    # 12. markets fallback derives movers in the parse_movers row shape
+    markets_payload = [
+        {"id": "aaa", "symbol": "aaa", "name": "Coin A",
+         "current_price": 1.5, "price_change_percentage_24h": 42.0,
+         "total_volume": 1000.0, "market_cap_rank": 50},
+        {"id": "bbb", "symbol": "bbb", "name": "Coin B",
+         "current_price": 2.5, "price_change_percentage_24h": -17.5,
+         "total_volume": 2000.0, "market_cap_rank": 60},
+        {"id": "ccc", "symbol": "ccc", "name": "Coin C",
+         "current_price": 3.5, "price_change_percentage_24h": None,
+         "total_volume": 3000.0, "market_cap_rank": 70},
+        {"id": "ddd", "symbol": "ddd", "name": "Coin D",
+         "current_price": 4.5, "price_change_percentage_24h": 3.25,
+         "total_volume": 4000.0, "market_cap_rank": 80},
+    ]
+    g2, l2 = analysis.movers_from_markets(markets_payload, limit=2)
+    check("markets fallback: gainers sorted desc, null change skipped",
+          [r["symbol"] for r in g2] == ["AAA", "DDD"]
+          and g2[0]["change_24h_pct"] == 42.0
+          and g2[0]["price_usd"] == 1.5)
+    check("markets fallback: losers sorted asc",
+          [r["symbol"] for r in l2] == ["BBB", "DDD"])
+
     failed = [n for n, ok in RESULTS if not ok]
     print("\n%d/%d checks passed" % (len(RESULTS) - len(failed),
                                      len(RESULTS)))
