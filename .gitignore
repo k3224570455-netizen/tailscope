@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+out/review.md
+out/dashboard.html
+data/snapshots.json
